@@ -20,12 +20,12 @@
         </nav>
         <main id="home_page">
             <header>
-                <div id="home_weatherDisplay" >
-                    <div id="notInitializedMessage">
-                        <h1>It seems that you haven't initialized your configurations yet!</h1>
-                        <br>
+                <div id="home_weatherDisplay">
+                    <div id="notInitializedMessage" class="overlay">
+                        <h1>You haven't initialized your configurations yet!</h1>
                         <p>Please visit the EDIT page and click on a preset or create one to fix that!</p>
-                    </div>                
+                    </div>     
+                    <div id="initializedInterface"></div>           
                     <video id="home_hero_video" autoplay muted playsinline loop>
                         <source src="./assets/videos/testHero.mp4" type="video/mp4">
                     </video>
