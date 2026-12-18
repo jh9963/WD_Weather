@@ -1,0 +1,119 @@
+/* Variable */
+:root{
+    /* Colors */
+    --body_dark: rgb(65, 75, 80);
+    --nav_dark: rgb(25, 37, 43);
+    --faded_dark: rgba(255, 255, 255, 0.3);
+    /* Size */
+    --nav_menuFontSize: clamp(2em, 5vh, 3em);
+    /* Border Radii */
+    --large_corner: 8px;
+}
+
+/* Font */
+@font-face {
+    font-family: rubik;
+    src: url(../assets/fonts/rubik/Rubik-VariableFont_wght.ttf);
+}
+
+/* Default */
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+body{
+    background-color: var(--body_dark);
+    font-family: 'rubik'; /* Default */
+}
+
+/* Pages */
+#page_container{
+    display: grid;
+    grid-template-rows: clamp(64px, 5vh, 84px) 1fr;
+}
+
+/* Navbar */
+nav{
+    background-color: var(--nav_dark);
+    display: flex;
+    justify-content: space-between;
+    padding: 0em 1em 0em 1em;
+}
+
+#nav_menuName{
+    color: white;
+    font-weight: 400;
+    font-size: var(--nav_menuFontSize);
+}
+
+#nav_left{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1em;
+}
+
+#nav_right{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+nav button{
+    aspect-ratio: 1;
+    height: clamp(32px, 75%, 80px);
+}
+
+#appearance_button{
+
+}
+
+/* Home Page */
+#home_page{
+    padding: 0 20vw 0 20vw;
+}
+
+#notInitializedMessage, #notInitializedTitle{
+    position: absolute;
+    display: flex;
+    align-self: center;
+    justify-self: center;
+    text-align: center;
+}
+
+#notInitializedTitle{
+    
+}
+
+#home_weatherDisplay{
+    display: grid;
+}
+
+#home_hero_video{
+    width: 100%;
+    border-radius: var(--large_corner);
+}
+
+/* Misc */
+.divider{
+    background-color: var(--faded_dark);
+    width: 2px;
+    height: 80%;
+    border-radius: 2px;
+}
+
+
+@media screen and (max-width: 768px) {
+    #page_container{
+        grid-template-rows: clamp(48px, 8vh, 84px) 1fr;
+    }
+
+    #burger_menu_button{
+        height: clamp(32px, 90%, 50px);
+    }
+
+    #home_page{
+        padding: 0;
+    }
+}
