@@ -8,30 +8,60 @@
 </head>
 <body>
     <div id="page_container">
-        <nav>
-            <div id="nav_left">
-                <button id="burger_menu_button"></button>
-                <div class="divider"></div>
-                <h1 id="nav_menuName">HOME</h1>
-            </div>
-            <div id="nav_right">
-                <button id="appearance_button"></button>
-            </div>
-        </nav>
+        <header>
+            <nav>
+                <div id="nav_left">
+                    <button id="burger_menu_button" data-active="false">
+                        <svg width="32" height="24" viewBox="0 0 24 24">
+                            <image href="./assets/svg/burger.svg" width="24" height="24" x="0" y="0" preserveAspectRatio="xMidYMid meet"></image>
+                        </svg>
+                    </button>
+                    <div class="divider"></div>
+                    <h1 id="nav_menuName">HOME</h1>
+                </div>
+                <div id="nav_right">
+                    <button id="appearance_button" data-active="false"></button>
+                </div>
+            </nav>
+        </header>
         <main id="home_page">
-            <header>
-                <div id="home_weatherDisplay">
+            <article>
+                <div id="home_weather_container">
                     <div id="notInitializedMessage" class="overlay">
                         <h1>You haven't initialized your configurations yet!</h1>
                         <p>Please visit the EDIT page and click on a preset or create one to fix that!</p>
                     </div>     
-                    <div id="initializedInterface"></div>           
+                    <div id="initializedInterface">
+
+                    </div>           
+                    <p id="last_updated"></p>
                     <video id="home_hero_video" autoplay muted playsinline loop>
                         <source src="./assets/videos/testHero.mp4" type="video/mp4">
                     </video>
                 </div>
-            </header>
+                <div id="home_summary_container">
+                    <h1>SUMMARY</h1>
+                    <p>LOROWJOAPTJIOETAGJIOANGOOANOGIAHUIOAGHOAHGOUIOAGH OAHGOAWIhrt oHOHGOAHBUOAGHUO GHOAGHGBIAnOHNFQIOAHAG</p>
+                </div>
+            </article>
         </main>
+        <footer>
+            <p>Made by ______. No generative AI was used in any assets in this project. More info can be found in the ABOUT page.</p>
+        </footer>
     </div>
+    <div id="burger_menu_overlay" class="overlay_burger">
+        <div id="burger_menu_container">
+            <div id="burger_menu_links">
+                <a>HOME</a>
+                <a>EDIT</a>
+                <a>WEATHER</a>
+                <a>ABOUT</a>
+                <a>CREDIT</a>
+            </div>
+        </div>
+        <div id="burger_menu_closer" class="overlay"></div>
+    </div>
+    <script src="./assets/scripts/appearance.js"></script>
+    <script src="./assets/scripts/menuHandler.js"></script>
 </body>
 </html>
