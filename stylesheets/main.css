@@ -6,9 +6,13 @@
     --nav_bg: rgb(25, 37, 43);
     --footer_bg: rgb(43, 64, 73);
     --faded_col: rgba(255, 255, 255, 0.3);
+    --icon_col: white;
     /* Size */
     --nav_menuFontSize: clamp(2em, 5vh, 3em);
     --nav_barHeight: clamp(64px, 5vh, 84px);
+    /* Border Radii */
+    --small_rounded: 6px;
+
     /* Small padding */
     /* --small_padding: ; */
 }
@@ -52,6 +56,10 @@ footer{
 footer p{
     overflow-wrap: anywhere;
     text-align: center;
+}
+
+button:hover{
+    cursor: pointer;
 }
 
 /* Pages */
@@ -102,28 +110,52 @@ nav{
 nav button{
     aspect-ratio: 1;
     height: clamp(32px, 75%, 80px);
+    background-color: var(--faded_col);
+    appearance: none;
+    border: none;
+    border-radius: var(--small_rounded);
+    transition: filter 0.2s ease-in-out;
 }
 
-#appearance_button{
-    background-color: white;
+nav button:hover{
+    filter: brightness(80%);
 }
 
-#appearance_button:hover{
-    cursor: pointer;
+nav button:active{
+    filter: brightness(200%);
 }
 
-#appearance_button[data-active="true"]{
-    background-color: black;
+#appearance_button:hover svg{
+    transform: rotate(90deg);
+}
+
+#appearance_button[data-active="true"]:hover svg{
+    transform: scale(110%);
+}
+
+#appearance_button svg{
+    width: 100%;
+    height: 100%;
+    fill: var(--icon_col);
+    padding: 4px;
+    transition: transform 0.2s ease-in-out;
 }
 
 /* Burger Menu */
-#burger_menu_button{
-    background-color: var(--faded_col);
-}
 
 #burger_menu_button svg{
     width: 100%;
     height: 100%;
+    fill: var(--icon_col);
+    transition: transform 0.15s ease-in-out;
+}
+
+#burger_menu_button:hover svg, #burger_menu_button[data-active="true"] svg{
+    transform: scaleY(-100%);
+}
+
+body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
+    opacity: 1;
 }
 
 #burger_menu_overlay{
@@ -134,6 +166,8 @@ nav button{
     width: 100%;
     background-color: transparent;
     visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.15s ease-in-out 0.15s, visibility 0s linear 0s;
 }
 
 #burger_menu_container{
@@ -191,7 +225,7 @@ nav button{
 
 #home_hero_video{
     width: 100%;
-    border-radius: 8px;
+    border-radius: var(--small_rounded);
 }
 
 #home_summary_container{
