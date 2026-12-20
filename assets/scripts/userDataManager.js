@@ -2,6 +2,7 @@
 
 import {Preset} from './preset.js'
 
+// archived, don't need this at all since changes are saved by interactions.
 //When a user leaves
 // document.addEventListener("visibilitychange", () => {
 //     if(document.visibilityState === 'hidden'){
@@ -113,9 +114,17 @@ export class DataManager{
 
     static setCurrentPreset(preset){
         DataManager.#cache.currentPreset = preset;
+        preset.lastUsed = Date.now();
     }
 
     static getCurrentPreset(){
-        return Preset.validate(DataManager.#cache.currentPreset);
+        //Returns the current preset object by validating the the JSON undefined object literal stored in its currentPreset
+
+        //Avoid creating one if its null
+        if(DataManager.#cache.currentPreset == null)
+            return null;
+
+        DataManager.#cache.currentPreset = Preset.validate(DataManager.#cache.currentPreset);
+        return DataManager.#cache.currentPreset;
     }
 }

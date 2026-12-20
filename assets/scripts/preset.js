@@ -14,6 +14,7 @@ export class Preset{
             this.latitude = latitude;
             this.longitude = longitude;
             this.lastUsed = lastUsed;
+            this.weatherData = null;
         }else{
             console.error("Invalid longitude/latitude!");
         }
@@ -21,6 +22,9 @@ export class Preset{
 
     // Need this because when loading from the cache, it doesn't become a Preset defined object but rather just an object literal with the same properties
     static validate(rawPreset){
+        if(rawPreset == null)
+            return null;
+
         return Object.assign(new Preset(), rawPreset);
     }
 
@@ -28,7 +32,7 @@ export class Preset{
         return {"longitude": this.longitude, "latitude": this.latitude};
     }
 
-    updateLastUsed(time){
-        this.lastUsed = time;
+    updateWeatherData(){
+        // this.lastUsed = Date.now();
     }
 }

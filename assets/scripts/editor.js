@@ -1,5 +1,6 @@
 import { Preset } from './preset.js';
 import { DataManager } from './userDataManager.js';
+import { updateWeatherUI, updateShowCoords, updateWeather } from './weatherHandler.js';
 
 //Handles all functionality for the edit page. Uses class definitions from other files.
 
@@ -12,9 +13,6 @@ const name_input = document.getElementById("field_name");
 const savePresetButton = document.getElementById("save_preset_button");
 const modifyPresetButton = document.getElementById("modify_preset_button");
 const deletePresetButton = document.getElementById("delete_preset_button");
-
-
-
 
 // Initialize user custom presets
 DataManager.getPresets().some(p => {
@@ -37,6 +35,7 @@ presetDropdown.addEventListener("change", (event) => {
 
     DataManager.setCurrentPreset(preset);
     updateUI();
+    updateWeather();
     DataManager.saveCache();
 })
 
@@ -44,18 +43,23 @@ presetDropdown.addEventListener("change", (event) => {
 imperials_input.addEventListener("change", (event) => {
     DataManager.setImperial(event.currentTarget.checked);
     DataManager.saveCache();
+
+    updateWeatherUI();
 })
 
 showCoords_input.addEventListener("change", (event) => {
     DataManager.setShowCoords(event.currentTarget.checked); 
     DataManager.saveCache();
+
+    updateShowCoords();
 })
 
 //Preset button event listeners
 savePresetButton.addEventListener("click", () => {
+    const adding = new Preset(name_input.value, latitude_input.value, longitude_input.value);
     try{
         //Can't save a preset if it has the same name
-        DataManager.addPreset(new Preset(name_input.value, latitude_input.value, longitude_input.value));
+        DataManager.addPreset(adding);
     }catch(error){
         alert(error);
     }finally{

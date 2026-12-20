@@ -203,6 +203,7 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
 
 /* Home Page */
 #home_page{
+    display: grid;
     padding: 16px 12.5vw 16px 12.5vw;
 }
 
@@ -219,18 +220,13 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
     gap: 0.75em;
 }
 
-#home_weather_container{
-    position: relative;
-    display: grid;
-    height: auto;
-}
-
 #home_hero_video{
     width: 100%;
     border-radius: var(--small_rounded);
 }
 
 #home_summary_container{
+    height: auto;
     padding-top: 1em;
 }
 
