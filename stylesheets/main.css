@@ -14,7 +14,8 @@
     --small_rounded: 6px;
 
     /* Small padding */
-    /* --small_padding: ; */
+    /* --small_padding: clamp(6px, 2vh, 8px);
+    --med_padding: clamp(12px, 4vh, 16px); */
 }
 
 /* Font */
@@ -46,7 +47,6 @@ body{
 
 footer{
     height: 4em;
-    margin-top: 1em;
     background-color: var(--footer_bg);
     display: flex;
     align-items: center;
@@ -229,7 +229,7 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
 }
 
 #home_summary_container{
-    padding-top: clamp(1em, 5vh, 3em);
+    padding-top: 1em;
 }
 
 #home_summary_container h1{
@@ -239,6 +239,41 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
 
 #home_summary_container p{
     overflow-wrap: anywhere;
+}
+
+/* Edit Page */
+#edit_page{
+    display: grid;
+    grid-template-columns: auto 1fr;
+}
+
+#edit_toolsInterface{
+    background-color: var(--faded_col);
+    padding: 16px;
+}
+
+#preset_button_container{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+#preset_button_container button{
+    height: 2em;
+}
+
+#edit_preview{
+
+}
+
+#weather_preview_container{
+    width: 100%;
+    height: 100%;
+    background-color: red;
+}
+
+#weather_preview_container{
+    
 }
 
 /* Misc */
@@ -255,6 +290,21 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
 
 .overlay_burger{
     z-index: 1000;
+}
+
+.field{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1em;
+}
+
+.field_group{
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+    padding-bottom: 1em;
 }
 
 @media screen and (max-width: 768px) {
@@ -305,5 +355,14 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
         padding: 1em;
     }
 
+    /* Edit page */
+    #edit_page{
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+        padding: 0px;
+    }
 
+    #edit_preview{
+        order: -1;
+    }
 }
