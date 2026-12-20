@@ -6,7 +6,7 @@ import { DataManager } from './userDataManager.js';
 const presetDropdown = document.getElementById("field_selectPreset");
 const latitude_input = document.getElementById("field_latitude");
 const longitude_input = document.getElementById("field_longitude");
-const useCelsius_input = document.getElementById("field_useCelsius");
+const imperials_input = document.getElementById("field_imperial");
 const showCoords_input = document.getElementById("field_showCoords");
 const name_input = document.getElementById("field_name");
 const savePresetButton = document.getElementById("save_preset_button");
@@ -42,8 +42,8 @@ presetDropdown.addEventListener("change", (event) => {
 })
 
 //Checkbox event listeners
-useCelsius_input.addEventListener("change", (event) => {
-    dm.setUseCelsius(event.currentTarget.checked);
+imperials_input.addEventListener("change", (event) => {
+    dm.setImperial(event.currentTarget.checked);
     dm.saveCache();
 })
 
@@ -53,7 +53,7 @@ showCoords_input.addEventListener("change", (event) => {
 })
 
 //Preset button event listeners
-savePresetButton.addEventListener("click", (event) => {
+savePresetButton.addEventListener("click", () => {
     try{
         //Can't save a preset if it has the same name
         dm.addPreset(new Preset(name_input.value, latitude_input.value, longitude_input.value));
@@ -64,14 +64,29 @@ savePresetButton.addEventListener("click", (event) => {
     }
 })
 
-deletePresetButton.addEventListener("click", (event) => {
-    
-    dm.debug();
+deletePresetButton.addEventListener("click", () => {
+    try{
+        dm.removePreset(name_input.value);
+    }catch(error){
+        alert(error);
+    }finally{
+        dm.saveCache();
+    }
+})
+
+modifyPresetButton.addEventListener("click", () => {
+    try{
+        dm.modifyPreset(new Preset(name_input.value, latitude_input.value, longitude_input.value));
+    }catch(error){
+        alert(error);
+    }finally{
+        dm.saveCache();
+    }
 })
 
 function updateUI(){
     showCoords_input.checked = dm.getShowCoords();
-    useCelsius_input.checked = dm.getUseCelsius();
+    imperials_input.checked = dm.getImperial();
     const curPreset = dm.getCurrentPreset();
     if(curPreset != null){
         const curCoord = curPreset.getCoord();

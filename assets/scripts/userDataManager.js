@@ -13,7 +13,7 @@ import {Preset} from './preset.js'
 export class DataManager{
     #cache = {
         darkMode: false,
-        useCelsius: false,
+        imperial: false,
         showCoords: false,
         presets: [],
         currentPreset: null
@@ -47,12 +47,12 @@ export class DataManager{
         return this.#cache.darkMode;
     }
 
-    setUseCelsius(bool){
-        this.#cache.useCelsius = bool;
+    setImperial(bool){
+        this.#cache.imperial = bool;
     }
 
-    getUseCelsius(){
-        return this.#cache.useCelsius;
+    getImperial(){
+        return this.#cache.imperial;
     }
 
     setShowCoords(bool){
@@ -64,16 +64,45 @@ export class DataManager{
     }
 
     removePreset(name){
-        this.#cache.presets.filter(preset => preset.name != name);
+        if(!Preset.locations.has(name)){
+            //This doesn't matter anyways since this.#cache.presets doesn't hold the default locations, it allows for try/catch however
+            if(this.#cache.presets.some(p => p.name == name)){
+                this.#cache.presets = this.#cache.presets.filter(preset => preset.name != name);    //Deleting a map entry done via filtering it out
+                alert("Successfully deleted!")
+            }
+            else
+                throw new Error(name + " preset not found!");
+        }else{
+            throw new Error("Cannot delete a default location!");
+        }
     }
 
     addPreset(preset){
         const collision = this.#cache.presets.some(p => p.name == preset.name);
+        const defaultCollision = Preset.locations.has(preset.name); //Collides with a default preset instead, has() works for keys only but default locations names as a key in their respective map
 
-        if(!collision){
+        if(!collision && !defaultCollision){
             this.#cache.presets.push(preset);
-        }else{
-            console.error("Preset with identical name exists already!")
+        }
+        else{
+            if(defaultCollision)
+                throw new Error("Cannot overwrite default locations!");
+
+            throw new Error("Preset with identical name exists already!");
+        }
+    }
+
+    modifyPreset(proposedPreset){
+        const defaultCollision = Preset.locations.has(proposedPreset.name);
+
+        if(!defaultCollision){
+            this.#cache.presets.forEach((p, i) => {
+                if(p.name == proposedPreset.name)
+                    this.#cache.presets[i] = proposedPreset;    //p is only a local variable so have to get the value in the actual array
+            });
+        }
+        else{
+            throw new Error("Cannot modify default locations!")
         }
     }
 

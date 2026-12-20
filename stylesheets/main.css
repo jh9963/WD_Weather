@@ -173,22 +173,24 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
 #burger_menu_container{
     position: absolute;
     background-color: var(--nav_bg);
-    width: 40vw;
+    width: fit-content;
     height: 100%;
 }
 
 #burger_menu_links{
-    position: absolute;
+    /* position: absolute; */
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
     flex-direction: column;
+    /* width: 100%; */
     padding-top: var(--nav_barHeight);
     padding-left: 16px;
+    padding-right: 16px
 }
 
 #burger_menu_links a{
-    font-size: clamp(1em, 10vh, 6em);
+    font-size: clamp(1em, 10vw, 4em);
     height: 10vh;
     flex: 1;
 }
@@ -267,13 +269,35 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
 }
 
 #weather_preview_container{
+    position: relative;
     width: 100%;
     height: 100%;
-    background-color: red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 }
 
-#weather_preview_container{
+#weather_preview{
+    position: relative;
+    width: 75%;
+    height: fit-content;
+}
 
+#edit_preview_video{
+    width: 100%;
+}
+
+/* intialized interface */
+#weatherTempLocation{
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex-direction: column; /* flex direction changes invert align-items and justify-content!!!*/
+}
+
+#weatherType{
+    align-items: flex-start;
+    justify-content: flex-start;
 }
 
 /* Misc */
@@ -305,6 +329,27 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
     flex-direction: column;
     gap: 0.25em;
     padding-bottom: 1em;
+}
+
+
+#initializedInterface{
+    position: absolute; /* Absolute to separate from collisions w/ dom elements */
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+}
+
+#interfaceContainer{
+    position: relative; /* Relative to get proper boundaries of container */
+    width: 100%;
+    height: 100%;
+}
+
+.temp_layers{
+    position: absolute;
+    display: flex;
+    width: 100%;
+    height: 100%;
 }
 
 @media screen and (max-width: 768px) {
@@ -362,6 +407,7 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
         padding: 0px;
     }
 
+    /* Make edit go on top for mobile users */
     #edit_preview{
         order: -1;
     }
