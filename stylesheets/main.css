@@ -1,12 +1,13 @@
 /* Variable */
 :root{
     /* Colors */
-    --prim_textCol: white;
+    --prim_textCol: rgb(245, 245, 245);
     --body_bg: rgb(65, 75, 80);
-    --nav_bg: rgb(25, 37, 43);
-    --footer_bg: rgb(43, 64, 73);
+    --burger_bg: rgb(17, 21, 22);
+    --footer_bg: rgb(30, 37, 41);
+    --editor_bg: rgb(42, 53, 58);
     --faded_col: rgba(255, 255, 255, 0.3);
-    --icon_col: white;
+    --icon_col: rgb(245, 245, 245);
     /* Size */
     --nav_menuFontSize: clamp(2em, 5vh, 3em);
     --nav_barHeight: clamp(64px, 5vh, 84px);
@@ -70,6 +71,11 @@ button:hover{
     width: 100%;
 }
 
+video{
+    width: 100%;
+    border-radius: var(--small_rounded);
+}
+
 /* Navbar */
 header{
     display: flex;
@@ -82,7 +88,7 @@ header{
 
 nav{
     width: 100%;
-    background-color: var(--nav_bg);
+    background-color: var(--body_bg);
     display: flex;
     justify-content: space-between;
     padding: 0em 16px 0em 16px;
@@ -115,6 +121,10 @@ nav button{
     border: none;
     border-radius: var(--small_rounded);
     transition: filter 0.2s ease-in-out;
+}
+
+nav h1, .divider{
+    opacity: 0.9;
 }
 
 nav button:hover{
@@ -158,6 +168,10 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
     opacity: 1;
 }
 
+body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
+    transform: translateX(0%);
+}
+
 #burger_menu_overlay{
     top: 0;
     left: 0;
@@ -167,32 +181,43 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
     background-color: transparent;
     visibility: hidden;
     opacity: 0;
-    transition: opacity 0.15s ease-in-out 0.15s, visibility 0s linear 0s;
+    transition: opacity 0.15s ease-in-out 0.15s, visibility 0.15s linear 0.15s; /* Delay in visiblity allows fade effect to happen after the opacity disappears */
 }
 
 #burger_menu_container{
     position: absolute;
-    background-color: var(--nav_bg);
+    background-color: var(--burger_bg);
     width: fit-content;
     height: 100%;
 }
 
 #burger_menu_links{
-    /* position: absolute; */
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
     flex-direction: column;
-    /* width: 100%; */
     padding-top: var(--nav_barHeight);
     padding-left: 16px;
-    padding-right: 16px
+    padding-right: 16px;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease-in-out 0.2s;
 }
 
 #burger_menu_links a{
     font-size: clamp(1em, 10vw, 4em);
     height: 10vh;
     flex: 1;
+    cursor:pointer;
+    transition: margin 0.2s ease-in-out;
+}
+
+/* visited links in the navbar only get underlined for design purposes */
+#burger_menu_links a:visited, #burger_menu_links a:link{
+    color: var(--prim_textCol);
+}
+
+#burger_menu_links a:hover{
+    margin-left: 8px;
 }
 
 #burger_menu_closer{
@@ -220,11 +245,6 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
     gap: 0.75em;
 }
 
-#home_hero_video{
-    width: 100%;
-    border-radius: var(--small_rounded);
-}
-
 #home_summary_container{
     height: auto;
     padding-top: 1em;
@@ -246,7 +266,7 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
 }
 
 #edit_toolsInterface{
-    background-color: var(--faded_col);
+    background-color: var(--burger_bg);
     padding: 16px;
 }
 
@@ -258,10 +278,6 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
 
 #preset_button_container button{
     height: 2em;
-}
-
-#edit_preview{
-
 }
 
 #weather_preview_container{
@@ -369,6 +385,7 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_overlay{
 
     #burger_menu_container{
         width: 100%;
+        background-color: var(--burger_bg);
     }
 
     /* Home Page */

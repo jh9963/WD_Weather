@@ -1,6 +1,6 @@
 export class Preset{
     static locations = new Map([
-        ["New York City", new Preset("New York City", 40.1728, -74.006)],
+        ["New York City", new Preset("New York City", 40.7128, -74.006)],
         ["Los Angeles", new Preset("Los Angeles", 34.0522, -118.2437)],
         ["Mexico City", new Preset("Mexico City", 19.4326, -99.1332)],
         ["Toronto", new Preset("Toronto", 43.6532, -79.3832)]

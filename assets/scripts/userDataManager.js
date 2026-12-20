@@ -13,7 +13,7 @@ import {Preset} from './preset.js'
 
 export class DataManager{
     static #cache = {
-        darkMode: false,
+        darkMode: true,
         imperial: false,
         showCoords: false,
         presets: [],
