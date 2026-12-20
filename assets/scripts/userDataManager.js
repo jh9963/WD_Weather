@@ -11,7 +11,7 @@ import {Preset} from './preset.js'
 // })
 
 export class DataManager{
-    #cache = {
+    static #cache = {
         darkMode: false,
         imperial: false,
         showCoords: false,
@@ -19,55 +19,56 @@ export class DataManager{
         currentPreset: null
     }
 
-    constructor(){
-        this.loadCache();
+    //fix: instead of constructor use static which automatically runs when a static class is first evaluated
+    static {
+        DataManager.loadCache();
     }
     
     // Save
-    saveCache(){
-        localStorage.setItem("user-cache", JSON.stringify(this.#cache));
+    static saveCache(){
+        localStorage.setItem("user-cache", JSON.stringify(DataManager.#cache));
     }
 
     // Load
-    loadCache(){
+    static loadCache(){
         const parsed = JSON.parse(localStorage.getItem("user-cache"));
 
         if(!parsed)
             console.log("New user, no cache found.");
         else
-            this.#cache = parsed;
+            DataManager.#cache = parsed;
     }
 
     // Modify
-    setDarkMode(bool){
-        this.#cache.darkMode = bool;
+    static setDarkMode(bool){
+        DataManager.#cache.darkMode = bool;
     }
 
-    getDarkMode(){
-        return this.#cache.darkMode;
+    static getDarkMode(){
+        return DataManager.#cache.darkMode;
     }
 
-    setImperial(bool){
-        this.#cache.imperial = bool;
+    static setImperial(bool){
+        DataManager.#cache.imperial = bool;
     }
 
-    getImperial(){
-        return this.#cache.imperial;
+    static getImperial(){
+        return DataManager.#cache.imperial;
     }
 
-    setShowCoords(bool){
-        this.#cache.showCoords = bool;
+    static setShowCoords(bool){
+        DataManager.#cache.showCoords = bool;
     }
 
-    getShowCoords(){
-        return this.#cache.showCoords;
+    static getShowCoords(){
+        return DataManager.#cache.showCoords;
     }
 
-    removePreset(name){
+    static removePreset(name){
         if(!Preset.locations.has(name)){
             //This doesn't matter anyways since this.#cache.presets doesn't hold the default locations, it allows for try/catch however
-            if(this.#cache.presets.some(p => p.name == name)){
-                this.#cache.presets = this.#cache.presets.filter(preset => preset.name != name);    //Deleting a map entry done via filtering it out
+            if(DataManager.#cache.presets.some(p => p.name == name)){
+                DataManager.#cache.presets = DataManager.#cache.presets.filter(preset => preset.name != name);    //Deleting a map entry done via filtering it out
                 alert("Successfully deleted!")
             }
             else
@@ -77,12 +78,12 @@ export class DataManager{
         }
     }
 
-    addPreset(preset){
-        const collision = this.#cache.presets.some(p => p.name == preset.name);
+    static addPreset(preset){
+        const collision = DataManager.#cache.presets.some(p => p.name == preset.name);
         const defaultCollision = Preset.locations.has(preset.name); //Collides with a default preset instead, has() works for keys only but default locations names as a key in their respective map
 
         if(!collision && !defaultCollision){
-            this.#cache.presets.push(preset);
+            DataManager.#cache.presets.push(preset);
         }
         else{
             if(defaultCollision)
@@ -92,13 +93,13 @@ export class DataManager{
         }
     }
 
-    modifyPreset(proposedPreset){
+    static modifyPreset(proposedPreset){
         const defaultCollision = Preset.locations.has(proposedPreset.name);
 
         if(!defaultCollision){
-            this.#cache.presets.forEach((p, i) => {
+            DataManager.#cache.presets.forEach((p, i) => {
                 if(p.name == proposedPreset.name)
-                    this.#cache.presets[i] = proposedPreset;    //p is only a local variable so have to get the value in the actual array
+                    DataManager.#cache.presets[i] = proposedPreset;    //p is only a local variable so have to get the value in the actual array
             });
         }
         else{
@@ -106,19 +107,15 @@ export class DataManager{
         }
     }
 
-    getPresets(){
-        return this.#cache.presets;
+    static getPresets(){
+        return DataManager.#cache.presets;
     }
 
-    setCurrentPreset(preset){
-        this.#cache.currentPreset = preset;
+    static setCurrentPreset(preset){
+        DataManager.#cache.currentPreset = preset;
     }
 
-    getCurrentPreset(){
-        return Preset.validate(this.#cache.currentPreset);
-    }
-
-    debug(){
-        console.log(this.#cache.useCelsius);
+    static getCurrentPreset(){
+        return Preset.validate(DataManager.#cache.currentPreset);
     }
 }

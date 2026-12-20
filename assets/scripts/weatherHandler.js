@@ -1,19 +1,36 @@
-import { DataManager } from "./userDataManager";
+import { DataManager } from "./userDataManager.js";
+import { Preset } from "./preset.js"
 
 // Initialize references for weather-related elements
+const weatherTemp = document.getElementById("weatherTemp");
+const weatherLoc = document.getElementById("weatherLoc");
+const threshold = 900;
 
 // Monitor time between each update
 
+export function updateWeather(){
+    //Updates both weather and UI at the same time
+    const now = Date.now();
+    
+    if(DataManager.getCurrentPreset())
+
+    getWeather()
+    updateWeatherUI()
+}
+
+export function updateWeatherUI(){
+    //Only update ui elements here
+    weatherTemp.textContent;
+    weatherLoc.textContent;
+}
 
 export async function getWeather(latitude, longitude){
-    const dm = new DataManager();
-
     // Initialize values
     let temperature_unit = 'celsius';
     let wind_speed_unit = 'kmh'
     let precipitation_unit = 'mm'
     //Convert values to imperial if checkbox calls for it
-    if(dm.getImperial){
+    if(DataManager.getImperial()){
         temperature_unit = 'fahrenheit';
         wind_speed_unit = 'mph';
         precipitation_unit = 'inch'
@@ -35,7 +52,7 @@ export async function getWeather(latitude, longitude){
 
     // Response
     const url = `https://open-meteo.com{params}`;
-    const response = await fetch(url);
+    const response = await fetch(url);  //have to use async + await since there is no guarantee that values will be responded instantly
 
     if(!response.ok){
         throw new Error("(Open Meteo) Unable to get a response: HTTP" + response.status);
