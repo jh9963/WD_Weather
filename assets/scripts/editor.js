@@ -16,8 +16,6 @@ const dm = new DataManager();
 
 
 
-// Initialize the checkboxes (for post-loading cache)
-updateUI();
 
 // Initialize user custom presets
 dm.getPresets().some(p => {
@@ -30,13 +28,16 @@ for(const[name, preset] of Preset.locations){
     presetDropdown.add(new Option(preset.name, preset.name)); //can add new values into this w/ 2nd parameter
 }
 
+// Initialize the checkboxes (for post-loading cache)
+updateUI();
+
 // Event listener to replace latitude and longitude inputs with preset
 presetDropdown.addEventListener("change", (event) => {
     const targetedValue = event.target.value;
     const preset = findPresetInDropdown(targetedValue);
 
-    updateUI();
     dm.setCurrentPreset(preset);
+    updateUI();
     dm.saveCache();
 })
 
@@ -76,9 +77,6 @@ function updateUI(){
         const curCoord = curPreset.getCoord();
         latitude_input.value = curCoord.latitude;
         longitude_input.value = curCoord.longitude;
-        // console.log(curPreset.name);
-        // console.log(presetDropdown.value);
-        // BUG!, dropdown won't update on page reload to last preset and I can't spend more time focusing on this small bug.
         presetDropdown.value = curPreset.name;
     }
 }
