@@ -84,6 +84,10 @@ video{
     border-radius: var(--small_rounded);
 }
 
+label{
+    color: var(--secondary_textCol);
+}
+
 /* Navbar */
 header{
     display: flex;
@@ -200,6 +204,8 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
 }
 
 #burger_menu_links{
+    position: sticky;
+    top: 0;
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
@@ -267,6 +273,11 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
     overflow-wrap: anywhere;
 }
 
+#summaryParagraph{
+    color: var(--secondary_textCol);
+    line-height: 150%;
+}
+
 /* Edit Page */
 #edit_page{
     display: grid;
@@ -315,7 +326,7 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
     justify-self: center;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 32px;
 }
 
 #about_page h1{
@@ -346,7 +357,7 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
 #about_page img{
     display: flex;
     justify-self: center;
-    width: 100%;
+    width: 70%;
     height: auto;
     border: solid var(--faded_col) 4px;
 }
@@ -354,7 +365,6 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
 #credits{
     margin: 16px;
     padding: 16px;
-    background-color: var(--footer_bg);
     border: solid var(--faded_col) 4px;
     border-radius: var(--small_rounded);
 }
@@ -366,9 +376,42 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
     flex-direction: column; /* flex direction changes invert align-items and justify-content!!!*/
 }
 
+#weatherTempLocation h1{
+    font-size: clamp(1em, 1rem + 4vh, 4em);
+}
+
+#weatherTempLocation p{
+    font-size: clamp(0.75em, 0.25rem + 2vh, 3em);
+    color: var(--secondary_textCol);
+}
+
 #weatherType{
+    display: flex;
     align-items: flex-start;
     justify-content: flex-start;
+    gap: 8px;
+}
+
+#weatherInfo{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: clamp(2em, 10%, 3em);
+}
+
+#weatherInfo svg{
+    height: 100%;
+    width: 100%;
+    fill: var(--icon_col);
+    display: block;
+}
+
+#last_updated{
+    color: var(--secondary_textCol);
+    font-size: clamp(1em, 0.5rem + 1vh, 1.5em);
+    font-style: italic;
+    position: absolute;
+    left: 0;
 }
 
 /* Misc */
@@ -474,6 +517,19 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
 
     #home_summary_container{
         padding: 1em;
+    }
+
+    /* Initialized Interface for Weather*/
+    #weatherTempLocation h1{
+        font-size: clamp(1em, 1rem + 1vh, 3em);
+    }
+
+    #weatherTempLocation p{
+        font-size: clamp(0.75em, 0.25rem + 1vh, 2em);
+    }
+
+    #weather_preview{
+        width: 95%;
     }
 
     /* Edit page */
