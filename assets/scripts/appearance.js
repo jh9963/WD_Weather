@@ -7,14 +7,17 @@ import { DataManager } from "./userDataManager.js";
 const body_bg_dark = document.documentElement.style.getPropertyValue("--body_bg");
 const footer_bg_dark = document.documentElement.style.getPropertyValue("--footer_bg");
 const prim_textCol_dark = document.documentElement.style.getPropertyValue("--prim_textCol");
+const secondary_textCol_dark = document.documentElement.style.getPropertyValue("--secondary_textCol");
 const faded_col_dark = document.documentElement.style.getPropertyValue("--faded_col");
 const icon_col_dark = document.documentElement.style.getPropertyValue("--icon_col");
 const burger_bg_dark = document.documentElement.style.getPropertyPriority("--burger_bg");
 const editor_bg_dark = document.documentElement.style.getPropertyPriority("--editor_bg");
+
 // Light:
 const body_bg_light = "rgb(169, 202, 219)";
 const footer_bg_light = "rgb(136, 159, 175)";
 const prim_textCol_light = "rgb(10, 10, 10)";
+const secondary_textCol_light = "rgb(35, 35, 35)";
 const faded_col_light = "rgba(68, 68, 68, 0.3)";
 const icon_col_light = "rgb(10, 10 , 10)";
 const burger_bg_light = "rgb(191, 233, 255)";
@@ -36,6 +39,7 @@ appearance_button.addEventListener("click", () => {
         document.documentElement.style.setProperty("--body_bg", body_bg_light);
         document.documentElement.style.setProperty("--footer_bg", footer_bg_light);
         document.documentElement.style.setProperty("--prim_textCol", prim_textCol_light);
+        document.documentElement.style.setProperty("--secondary_textCol", secondary_textCol_light);
         document.documentElement.style.setProperty("--faded_col", faded_col_light);
         document.documentElement.style.setProperty("--icon_col", icon_col_light);
         document.documentElement.style.setProperty("--burger_bg", burger_bg_light);
@@ -51,6 +55,7 @@ appearance_button.addEventListener("click", () => {
         document.documentElement.style.setProperty("--body_bg", body_bg_dark);
         document.documentElement.style.setProperty("--footer_bg", footer_bg_dark);
         document.documentElement.style.setProperty("--prim_textCol", prim_textCol_dark);
+        document.documentElement.style.setProperty("--secondary_textCol", secondary_textCol_dark);
         document.documentElement.style.setProperty("--faded_col", faded_col_dark);
         document.documentElement.style.setProperty("--icon_col", icon_col_dark);
         document.documentElement.style.setProperty("--burger_bg", burger_bg_dark);

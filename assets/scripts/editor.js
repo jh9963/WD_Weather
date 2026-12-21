@@ -14,16 +14,8 @@ const savePresetButton = document.getElementById("save_preset_button");
 const modifyPresetButton = document.getElementById("modify_preset_button");
 const deletePresetButton = document.getElementById("delete_preset_button");
 
-// Initialize user custom presets
-DataManager.getPresets().some(p => {
-    Preset.user_locations.set(p.name, p);
-    presetDropdown.add(new Option(p.name, p.name))
-});
-
-// Initialize all default options (major cities around the world)
-for(const[name, preset] of Preset.locations){
-    presetDropdown.add(new Option(preset.name, preset.name)); //can add new values into this w/ 2nd parameter
-}
+//Initialize all dropdown presets
+initializeDropdown();
 
 // Initialize the checkboxes (for post-loading cache)
 updateUI();
@@ -64,6 +56,7 @@ savePresetButton.addEventListener("click", () => {
         alert(error);
     }finally{
         DataManager.saveCache();
+        initializeDropdown();
     }
 })
 
@@ -74,16 +67,20 @@ deletePresetButton.addEventListener("click", () => {
         alert(error);
     }finally{
         DataManager.saveCache();
+        initializeDropdown();
+        updateUI();
     }
 })
 
 modifyPresetButton.addEventListener("click", () => {
     try{
         DataManager.modifyPreset(new Preset(name_input.value, latitude_input.value, longitude_input.value));
+        initializeDropdown();
     }catch(error){
         alert(error);
     }finally{
         DataManager.saveCache();
+        updateUI();
     }
 })
 
@@ -107,4 +104,21 @@ function findPresetInDropdown(p){
     }
 
     return preset;
+}
+
+function initializeDropdown(){
+    // Clear remaining elements
+    presetDropdown.innerHTML = '';
+
+    // Initialize user custom presets
+    Preset.user_locations.clear();
+    DataManager.getPresets().some(p => {
+        Preset.user_locations.set(p.name, p);
+        presetDropdown.add(new Option(p.name, p.name))
+    });
+
+    // Initialize all default options (major cities around the world)
+    for(const[name, preset] of Preset.locations){
+        presetDropdown.add(new Option(preset.name, preset.name)); //can add new values into this w/ 2nd parameter
+    }
 }

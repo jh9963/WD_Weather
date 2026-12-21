@@ -26,7 +26,27 @@
             </nav>
         </header>
         <main id="about_page">
-
+            <section>
+                <h1>What is this website?</h1>
+                <p>This website allows users to view the weather around the world based on preset locations and latitude and longitude coordinates. This is done using Open-Meteo, a free API that offers weather forecast information around the world. All user-created locations are locally stored in the browser and can be deleted or modified.</p>
+            </section>
+            <section>
+                <h1>Why did you make this website?</h1>
+                <p>I wanted to use an API for a final project and Open-Meteo stood out to me while researching free-to-use APIs. I also really enjoy the visual aspects of weather, and I wanted to make a website that functions like a weather app/forecast.</p>
+            </section>
+            <section>
+                <h1>What gave you the idea to make this website?</h1>
+                <p>I play this video game called Garry's Mod and one thing I really enjoy is the atmosphere. Adding certain weather events into a map is impossible without addons (user-created content that adds to or changes parts of the game). I remember downloading and testing several weather addons to add rain and snow to maps that didn't have them.</p>
+            </section>
+            <img src="../assets/raster/lawson_2x.jpg" srcset="../assets/raster/lawson_1x.jpg 1x, ../assets/raster/lawson_2x.jpg 2x" width="640" height="360" alt="screenshot of a snow addon being used in a map featuring Lawson (a Japanese convenience store chain) in Garry's Mod.">
+            <section>
+                <h1>What did you learn while working on this project?</h1>
+                <p>I learned about JavaScript's map data structure, async/await, how to use Open-Meteo's API, setInterval() which allows me to run code based on a certain time interval, HTML Data-Active attribute with CSS selectors, delaying multiple transitions to stack them on top of each other, and more. I also learned that JavaScript has terrible Object Oriented Programming capabilities. Compared to Java, there is no method overloading (even for constructors), interfaces, abstract classes, and I only learned that this language has static and private properties after several hours researching for a way to create the systems for this simple website.</p>
+            </section>
+            <section id="credits">
+                <h1>Credits</h1>
+                <p>Fonts and Icons: Google Fonts. Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. AI (Gemini, ChatGPT free versions) was used to debug certain issues (many bug fixes in the preset and data handling code are examples off the top of my head) and suggest approaches (storing last updated time for each preset to save calls)</p>
+            </section>
         </main>
         <footer>
             <p>Made by Justin Hu. No generative AI was used in any visual assets in this project. AI has assisted w/ coding. More info can be found in the ABOUT page.</p>
@@ -37,9 +57,9 @@
             <div id="burger_menu_links">
                 <a href="../index.html">HOME</a>
                 <a href="./edit.html">EDIT</a>
-                <a>WEATHER</a>
+                <a class="wip">WEATHER</a>
                 <a href="./about.html">ABOUT</a>
-                <a>CREDIT</a>
+                <a class="wip">CREDIT</a>
             </div>
         </div>
         <div id="burger_menu_closer" class="overlay"></div>

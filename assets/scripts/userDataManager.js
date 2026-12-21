@@ -70,7 +70,11 @@ export class DataManager{
             //This doesn't matter anyways since this.#cache.presets doesn't hold the default locations, it allows for try/catch however
             if(DataManager.#cache.presets.some(p => p.name == name)){
                 DataManager.#cache.presets = DataManager.#cache.presets.filter(preset => preset.name != name);    //Deleting a map entry done via filtering it out
-                alert("Successfully deleted!")
+                
+                if(DataManager.getCurrentPreset().name == name)
+                    DataManager.setCurrentPreset(Preset.locations.get("New York City"));    //I have no idea what else to default this to
+
+                alert("Successfully deleted!");
             }
             else
                 throw new Error(name + " preset not found!");
@@ -95,12 +99,21 @@ export class DataManager{
     }
 
     static modifyPreset(proposedPreset){
-        const defaultCollision = Preset.locations.has(proposedPreset.name);
-
-        if(!defaultCollision){
+        
+        const collidesWithDefault = Preset.locations.has(proposedPreset.name);
+        
+        //Cannot modify a default location
+        if(!collidesWithDefault){
             DataManager.#cache.presets.forEach((p, i) => {
-                if(p.name == proposedPreset.name)
+                if(p.name == proposedPreset.name){
+                    proposedPreset.lastUsed = p.lastUsed;
+                    proposedPreset.weatherData = p.weatherData;
                     DataManager.#cache.presets[i] = proposedPreset;    //p is only a local variable so have to get the value in the actual array
+                    
+                    //w/o this current preset would still be the outdated version so the dropdown and saved cache's current preset is still only shows the unupdated version.
+                    if(DataManager.#cache.currentPreset.name == proposedPreset.name)
+                        DataManager.setCurrentPreset(proposedPreset);
+                }
             });
         }
         else{

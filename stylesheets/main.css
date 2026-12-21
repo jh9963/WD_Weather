@@ -2,6 +2,7 @@
 :root{
     /* Colors */
     --prim_textCol: rgb(245, 245, 245);
+    --secondary_textCol: rgb(220, 220, 220);
     --body_bg: rgb(65, 75, 80);
     --burger_bg: rgb(17, 21, 22);
     --footer_bg: rgb(30, 37, 41);
@@ -37,6 +38,10 @@ html, body{
     min-height: 100%;
 }
 
+p{
+    font-size: clamp(16px, 2vh + 1rem, 20px);
+}
+
 body{
     background-color: var(--body_bg);
     font-family: 'rubik'; /* Default */
@@ -47,7 +52,8 @@ body{
 }
 
 footer{
-    height: 4em;
+    height: auto;
+    padding: 16px 0px 16px 0px;
     background-color: var(--footer_bg);
     display: flex;
     align-items: center;
@@ -57,6 +63,8 @@ footer{
 footer p{
     overflow-wrap: anywhere;
     text-align: center;
+    font-size: clamp(12px, 1vh + 0.25rem, 16px);
+    color: var(--secondary_textCol);
 }
 
 button:hover{
@@ -300,6 +308,57 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
     width: 100%;
 }
 
+/* About Page */
+#about_page{
+    padding: 16px 20vw 16px 20vw;
+    display: flex;
+    justify-self: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+#about_page h1{
+    width: 100%;
+    padding-bottom: 4px;
+}
+
+#about_page p{
+    color: var(--secondary_textCol);
+    line-height: 125%;
+    font-size: clamp(14px, 1vh + 0.5rem, 18px);
+}
+
+#about_page a:link{
+    color: rgb(206, 82, 255)
+}
+
+#about_page a:visited{
+    color: rgb(151, 107, 255);
+}
+
+#about_page section{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+#about_page img{
+    display: flex;
+    justify-self: center;
+    width: 100%;
+    height: auto;
+    border: solid var(--faded_col) 4px;
+}
+
+#credits{
+    margin: 16px;
+    padding: 16px;
+    background-color: var(--footer_bg);
+    border: solid var(--faded_col) 4px;
+    border-radius: var(--small_rounded);
+}
+
 /* intialized interface */
 #weatherTempLocation{
     align-items: flex-start;
@@ -364,6 +423,10 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
     height: 100%;
 }
 
+.wip{
+    opacity: 0.5;
+}
+
 @media screen and (max-width: 768px) {
     footer{
         padding: 0.25em 1em 0.25em 1em;
@@ -423,5 +486,10 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
     /* Make edit go on top for mobile users */
     #edit_preview{
         order: -1;
+    }
+
+    /* About Page */
+    #about_page{
+        padding: 16px;
     }
 }
