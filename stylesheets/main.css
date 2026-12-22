@@ -378,11 +378,13 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
 
 #weatherTempLocation h1{
     font-size: clamp(1em, 1rem + 4vh, 4em);
+    text-shadow: 2px 2px 2px var(--faded_col);
 }
 
 #weatherTempLocation p{
     font-size: clamp(0.75em, 0.25rem + 2vh, 3em);
     color: var(--secondary_textCol);
+    text-shadow: 3px 3px 4px rgba(0,0,0,0.4);
 }
 
 #weatherType{
