@@ -89,6 +89,10 @@ export function updateShowCoords(){
     }
 }
 
+export function updateVideoVolume(){
+    weatherVideo.volume = DataManager.getVolume();
+}
+
 export async function getWeather(preset){
     // Initialize values
     let temperature_unit = 'celsius';
@@ -219,5 +223,8 @@ function setWeatherCode(weather, precipitationUnit){
 
     weatherVideoSource.src = new URL(fileRef, dir);
     weatherVideo.load();
+
+    updateVideoVolume();
+
     return weatherType;
 }

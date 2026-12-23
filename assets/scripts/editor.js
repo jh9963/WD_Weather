@@ -1,6 +1,6 @@
 import { Preset } from './preset.js';
 import { DataManager } from './userDataManager.js';
-import { updateWeatherUI, updateShowCoords, updateWeather } from './weatherHandler.js';
+import { updateWeatherUI, updateShowCoords, updateWeather, updateVideoVolume } from './weatherHandler.js';
 
 //Handles all functionality for the edit page. Uses class definitions from other files.
 
@@ -10,7 +10,8 @@ const longitude_input = document.getElementById("field_longitude");
 const imperials_input = document.getElementById("field_imperial");
 const showCoords_input = document.getElementById("field_showCoords");
 const name_input = document.getElementById("field_name");
-const volumeSlider = document.getElementById("field_SoundSlider");
+const soundSlider = document.getElementById("field_soundSlider");
+const soundLabel = document.getElementById("sound_label");
 const savePresetButton = document.getElementById("save_preset_button");
 const modifyPresetButton = document.getElementById("modify_preset_button");
 const deletePresetButton = document.getElementById("delete_preset_button");
@@ -85,14 +86,21 @@ modifyPresetButton.addEventListener("click", () => {
     }
 })
 
-volumeSlider.addEventListener("change", (event) => {
+soundSlider.addEventListener("change", (event) => {
     const amt = event.target.value;
-    DataManager.setVolume = amt;
+    DataManager.setVolume(amt/100);
+    soundLabel.textContent = `Audio Level (${amt})`;
+    updateVideoVolume();
+    DataManager.saveCache();
 })
 
 function updateUI(){
     showCoords_input.checked = DataManager.getShowCoords();
     imperials_input.checked = DataManager.getImperial();
+
+    soundSlider.value = DataManager.getVolume() * 100;
+    soundLabel.textContent = `Audio Level (${soundSlider.value})`;
+
     const curPreset = DataManager.getCurrentPreset();
     if(curPreset != null){
         const curCoord = curPreset.getCoord();

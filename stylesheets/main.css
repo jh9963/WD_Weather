@@ -416,6 +416,66 @@ body:has(#burger_menu_button[data-active="true"]) #burger_menu_links{
     left: 0;
 }
 
+/* Weather Page */
+#weather_page{
+    display: grid;
+    grid-template-columns: 1fr 0.5fr;
+    gap: 16px;
+}
+
+#weather_carousel{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+}
+
+#weather_carousel button{
+    width: 2em;
+    height: auto;
+    aspect-ratio: 1;
+    background-color: var(--faded_col);
+    color: var(--prim_textCol);
+    font-size: clamp(1em, 2rem, 4em);
+    border: solid 2px var(--faded_col);
+    border-radius: var(--small_rounded);
+    transition: filter 0.1s ease-in;
+}
+
+#weather_carousel button:hover{
+    filter: brightness(200%);
+}
+
+#weather_video_player{
+    width: auto;
+    height: 100%;
+}
+
+#weather_page_blurb_container{
+    display: flex;
+    align-items: center;
+    padding: 16px;
+}
+
+#weather_page_blurb{
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--faded_col);
+    border-radius: var(--small_rounded);
+}
+
+#weather_carousel_videoContainer{
+    height: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 /* Misc */
 .divider{
     background-color: var(--faded_col);
