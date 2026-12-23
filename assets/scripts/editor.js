@@ -10,6 +10,7 @@ const longitude_input = document.getElementById("field_longitude");
 const imperials_input = document.getElementById("field_imperial");
 const showCoords_input = document.getElementById("field_showCoords");
 const name_input = document.getElementById("field_name");
+const volumeSlider = document.getElementById("field_SoundSlider");
 const savePresetButton = document.getElementById("save_preset_button");
 const modifyPresetButton = document.getElementById("modify_preset_button");
 const deletePresetButton = document.getElementById("delete_preset_button");
@@ -82,6 +83,11 @@ modifyPresetButton.addEventListener("click", () => {
         DataManager.saveCache();
         updateUI();
     }
+})
+
+volumeSlider.addEventListener("change", (event) => {
+    const amt = event.target.value;
+    DataManager.setVolume = amt;
 })
 
 function updateUI(){

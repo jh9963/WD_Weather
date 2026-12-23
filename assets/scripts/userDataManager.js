@@ -16,6 +16,7 @@ export class DataManager{
         darkMode: true,
         imperial: false,
         showCoords: false,
+        volume: 0.5,    //default
         presets: [],
         currentPreset: null
     }
@@ -63,6 +64,14 @@ export class DataManager{
 
     static getShowCoords(){
         return DataManager.#cache.showCoords;
+    }
+
+    static setVolume(value){
+        DataManager.#cache.volume = value;
+    }
+
+    static getVolume(){
+        return DataManager.#cache.volume;
     }
 
     static removePreset(name){
